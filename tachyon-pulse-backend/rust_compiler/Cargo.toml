@@ -1,0 +1,13 @@
+[package]
+name = "tachyon-diff-compiler"
+version = "0.1.0"
+edition = "2021"
+description = "High-throughput folded stack aggregator and differential flamegraph compiler for TachyonPulse"
+
+[lib]
+name = "tachyon_diff_compiler"
+path = "src/lib.rs"
+
+[[bin]]
+name = "tachyon-diff-compiler"
+path = "src/main.rs"
