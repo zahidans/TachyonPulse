@@ -4,38 +4,6 @@ Cleanly reconstructs coroutine await chains alongside standard OS thread dumps
 using Python 3.15's `_remote_debugging` / `profiling.sampling` structures.
 """
 
-from __future__ import annotations
-
-import os
-from dataclasses import dataclass, asdict
-from typing import Any
-
-from profiling.sampling.collector import (
-    extract_lineno,
-    filter_internal_frames,
-    iter_async_frames,
-)
-from profiling.sampling.constants import (
-    THREAD_STATUS_GIL_REQUESTED,
-    THREAD_STATUS_HAS_EXCEPTION,
-    THREAD_STATUS_HAS_GIL,
-    THREAD_STATUS_MAIN_THREAD,
-    THREAD_STATUS_ON_CPU,
-)
-
-
-@dataclass(slots=True)
-class NormalizedFrame:
-    filename: str
-    lineno: int
-    funcname: str
-    opcode: str | None = None
-
-    @property
-    def short_file(self) -> str:
-        if not self.filename or self.filename == "~":
-            return self.filename
-        if self.filename == "<task>":
             return "<task>"
         return os.path.basename(self.filename)
 
