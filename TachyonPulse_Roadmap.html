@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TachyonPulse Roadmap</title>
+<style>
+:root{--bg:#eef1f4;--ink:#14202b;--mute:#566574;--card:#fff;--line:#d3dae1;--f1:#f2b134;--f2:#ee7b30;--f3:#d9453b;--f4:#8f2d56;--ok:#1f7a5a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 64px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 22px;max-width:62ch}
+.flame{display:flex;gap:3px;align-items:flex-end;height:74px;margin:0 0 6px}
+.seg{flex:1;background:#dfe5ea;position:relative;overflow:hidden;border-radius:3px 3px 0 0}
+.seg i{position:absolute;left:0;bottom:0;width:100%;height:0;transition:height .35s}
+.seg:nth-child(1) i{background:var(--f1)}.seg:nth-child(2) i{background:var(--f2)}.seg:nth-child(3) i{background:var(--f3)}.seg:nth-child(4) i{background:var(--f4)}
+.seg span{position:absolute;left:8px;top:6px;font-size:.78rem;font-weight:600;color:var(--ink);mix-blend-mode:normal;text-shadow:0 0 4px #fff}
+.total{display:flex;justify-content:space-between;font-size:.9rem;color:var(--mute);margin-bottom:22px}
+.next{background:var(--ink);color:#fff;border-radius:10px;padding:16px 18px;margin-bottom:22px}
+.next b{display:block;font-size:.85rem;color:#f2b134;margin-bottom:2px}
+.next p{margin:0}.next .t{font-size:1.1rem;font-weight:600}
+.rules{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:26px;font-size:.92rem}
+.rules h2{font-size:1rem;margin:0 0 6px}
+.rules ul{margin:0;padding-left:18px}.rules li{margin:3px 0}
+details.week{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:14px}
+details.week>summary{cursor:pointer;list-style:none;padding:14px 18px;display:flex;gap:12px;align-items:center}
+details.week>summary::-webkit-details-marker{display:none}
+.chip{width:12px;height:36px;border-radius:3px;flex:none}
+.wk h3{margin:0;font-size:1.1rem}.wk small{color:var(--mute)}
+.cnt{margin-left:auto;font-size:.9rem;color:var(--mute);white-space:nowrap}
+.goal{margin:0;padding:0 18px 10px;color:var(--mute);font-size:.93rem}
+.steps{list-style:none;margin:0;padding:0 18px 14px}
+.step{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:12px}
+.step input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--ok);cursor:pointer}
+.step label{cursor:pointer;flex:1}
+.step .n{font-weight:600}
+.step .d{display:block;color:var(--ink);font-size:.93rem;margin-top:2px}
+.step .w{display:block;color:var(--mute);font-size:.86rem;margin-top:4px}
+.step.done .n{text-decoration:line-through;color:var(--mute)}
+.tag{display:inline-block;font-size:.74rem;font-weight:600;background:#fde9c8;color:#7a4a00;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.cp{margin:0 18px 16px;background:#f3f6f8;border-left:3px solid var(--f2);padding:10px 14px;font-size:.9rem;border-radius:0 6px 6px 0}
+.tree{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:26px}
+.tree h2{font-size:1.1rem;margin:0 0 4px}
+.tree p{margin:0 0 10px;color:var(--mute);font-size:.9rem}
+.tree ul{list-style:none;margin:0;padding:0}
+.tree li{padding:3px 0}
+.tree label{cursor:pointer;display:inline-flex;gap:8px;align-items:center;font-family:ui-monospace,Consolas,monospace;font-size:.9rem}
+.tree input{width:17px;height:17px;accent-color:var(--ok);cursor:pointer}
+.tree li.dir label{font-weight:700}
+.tree li.done label{color:var(--mute);text-decoration:line-through}
+.tree.plain label{font-family:inherit;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.grid label{border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-family:inherit;font-size:.85rem}
+.grid .fw label{border-color:var(--f2);background:#fff6ea}
+.grid .today label{outline:2px solid var(--ink)}
+pre.cmd{background:#14202b;color:#e8eef3;border-radius:6px;padding:8px 10px;margin:8px 0 0;font:.82rem/1.45 ui-monospace,Consolas,monospace;overflow-x:auto;cursor:text;user-select:text}
+button{font:inherit;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--f2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.seg i{transition:none}}
+@media (max-width:520px){h1{font-size:1.6rem}.cnt{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>TachyonPulse: Project Roadmap</h1>
+<p class="sub">Zero-Overhead Production Async &amp; Thread Profiler. A 4-week, step-by-step plan matched to the Infotact schedule (5 Dec 2026 to 5 Jan 2027). Tick each step only when its “Done when” condition is true. Progress is saved in this browser.</p>
+
+<div class="flame" id="flame" aria-label="Progress by week"></div>
+<div class="total"><span id="pct">0% complete</span><span id="cnt">0 of 0 steps</span></div>
+
+<div class="next" id="next"></div>
+
+<div class="rules">
+<h2>Review rules to plan around</h2>
+<ul>
+<li><b>Mid Review (20 to 27 Dec):</b> checks Week 1 + Week 2 work. The repository needs commits on at least 10 different days in the 14 days before the review.</li>
+<li><b>Final Review (5 to 10 Jan):</b> checks Week 3 + Week 4 work. The repository needs a valid commit on every one of the 20 days before the review, with no gaps.</li>
+<li><b>Branches:</b> commit to your own branch (the Team Lead merges into main). If you work solo, you may commit directly to main.</li>
+<li><b>Valid commits:</b> real code, docs, README, config or asset changes only. Empty, single-character or duplicated commits do not count.</li>
+<li><b>Also due:</b> Work Distribution Document before the Mid Review, a social media video at each review, and the final deliverables: source code, documentation, project report and PPT, plus a demo.</li>
+</ul>
+</div>
+
+<div class="tree"><h2>Project folder structure</h2><p>Create each folder and file in VS Code and tick it off. This is our proposed structure, not one prescribed by the project document. <b id="fc"></b></p><ul id="tree"></ul></div>
+
+<div id="weeks"></div>
+
+<div class="tree"><h2>Daily commit tracker</h2><p>Tick a day only after you push a valid commit to your branch. Days with an orange border are the 20 days before the Final Review (16 Dec to 4 Jan): none may be missed. <b id="dc"></b></p><div class="grid" id="days"></div></div>
+
+<div class="tree plain"><h2>Final completion checklist</h2><p>The 14 things your final demo must show. <b id="cc"></b></p><ul id="chk"></ul></div>
+
+<div class="tree plain"><h2>Deliverables and reviews</h2><p>Everything Infotact asks you to submit or attend. <b id="vc"></b></p><ul id="del"></ul></div>
+<p><button id="reset">Reset all progress</button></p>
+</div>
+
+<script>
+const WEEKS=[
+{name:"Week 1",dates:"5 to 11 Dec",title:"Foundation and target application",goal:"Deliverable: a working target app with intentional CPU and async problems, in a clean GitHub repository.",
+steps:[
+{n:"Set up the repository and your branch",d:"Create the GitHub repo (or join the team repo), create your own branch, add README.md and .gitignore, and create the folders backend/, simulator/, docs/ and tests.",w:"Your first meaningful commit is pushed to your branch and the repo is connected to the Infotact dashboard.",c:"git clone YOUR_REPO_URL\ncd TachyonPulse\ngit checkout -b member-yourname\ngit add .\ngit commit -m \"Add project skeleton and README\"\ngit push -u origin member-yourname"},
+{n:"Create the Python environment",d:"Create a virtual environment, install fastapi, uvicorn, psutil, pytest and websockets, and save them to requirements.txt.",w:"pip install -r requirements.txt works on a fresh virtual environment.",c:"python -m venv .venv\n.venv\\Scripts\\Activate.ps1\npip install fastapi uvicorn psutil pytest websockets\npip freeze > requirements.txt"},
+{n:"Check profiler feasibility on your machine",d:"Check your Python version and OS for a built-in sampling profiler with external PID attach. If it is not available, choose a fallback sampling method for the MVP and treat the Tachyon integration as a separate later milestone.",w:"docs/feasibility.md states what works, what does not, and which approach you chose.",c:"python --version\npython -c \"import sys; print(sys.platform, sys.version)\""},
+{n:"Learn the core concepts",d:"Understand PID, OS threads, the GIL, asyncio event loop, coroutines, stack traces and what a flamegraph shows. Write short notes in your own words.",w:"docs/concepts.md exists and you can explain each concept aloud (useful for the viva).",tag:"Viva prep"},
+{n:"Build the target app",d:"Create simulator/target_app.py with FastAPI routes: /fast, /cpu (heavy computation), /block (time.sleep or a busy loop inside async code) and /async-ok (await asyncio.sleep).",w:"All four routes respond, and /block visibly delays other requests.",c:"uvicorn simulator.target_app:app --port 8000\nInvoke-RestMethod http://localhost:8000/cpu\nMeasure-Command { Invoke-RestMethod http://localhost:8000/block }"},
+{n:"Add a background worker thread and verify",d:"Start a worker thread that does periodic CPU work. Run the app, call each route, and note the response times.",w:"The app runs, and you have a note of the slow routes and why they are slow."}
+]},
+{name:"Week 2",dates:"12 to 18 Dec",title:"Data collection (your module)",goal:"Deliverable: collectors for process, thread, stack and resource data. Mid Review checks Weeks 1 and 2.",
+steps:[
+{n:"Process information collector",d:"In backend/collector/process_collector.py, use psutil to find the target process by PID and return its name, status, start time and command line.",w:"Given a PID, the function returns correct details for your running target app.",tag:"Your module"},
+{n:"Thread information collector",d:"In thread_collector.py, list the target's threads with thread IDs and CPU times per thread.",w:"The output shows the main thread and your background worker thread.",tag:"Your module"},
+{n:"Stack trace collector",d:"In stack_collector.py, capture call stacks (function, file, line number) at a fixed interval using the sampling method you chose in Week 1.",w:"Repeated samples show your CPU-heavy function appearing often.",tag:"Your module"},
+{n:"CPU and memory metrics collector",d:"Sample CPU % and memory (RSS) with timestamps at a configurable interval.",w:"A 30-second run produces a time series that rises while /cpu is being called.",tag:"Your module"},
+{n:"Define the structured record format and JSON output",d:"Define one record schema (pid, thread_id, timestamp, function, filename, line_number, cpu_usage, memory_usage) with a dataclass or Pydantic model and write records to JSON.",w:"A sample run writes a valid JSON file that matches the schema.",tag:"Your module"},
+{id:"x_sampler",n:"Build the sampler that ties the collectors together",d:"In profiler/sampler.py, run the process, thread, stack and metrics collectors together on one interval and hand each batch to the processor. Keep the sampling interval configurable.",w:"One command samples the target app for 30 seconds and saves all collected records.",tag:"Your module"},
+{n:"Write pytest tests and prepare for the Mid Review",d:"Add tests for each collector, finish the Work Distribution Document, and prepare a short demo plus the Mid Review social media video.",w:"pytest passes, and you can demo collection live and explain your code.",c:"python -m pytest backend/tests -v"}
+],cp:"Checkpoint: the Mid Review window opens on 20 Dec. Make sure the last 14 days include commits on at least 10 different days."},
+{name:"Week 3",dates:"19 to 25 Dec",title:"Processing, async detection and flamegraphs",goal:"Deliverable: processed data, folded stacks, blocker detection and a snapshot comparison.",
+steps:[
+{n:"Build the data processor",d:"In processor/data_processor.py, clean and normalize raw samples into structured records (remove empty frames, fix timestamps, tag thread vs coroutine).",w:"Raw samples go in and consistent records come out, covered by tests."},
+{n:"Build the aggregator",d:"In aggregator.py, group samples by stack and by function and count them (own time vs total time).",w:"The top-N slowest functions are listed and match what your target app does.",tag:"Your module"},
+{n:"Generate folded stack files",d:"Write stacks in folded format (frame;frame;frame count), one line per unique stack.",w:"A .folded file is created for a profiling run.",tag:"Your module"},
+{n:"Event-loop blocker detector",d:"Detect when the event loop is blocked for longer than a configurable threshold (start with 20 ms) and record the blocking function.",w:"Calling /block raises an alert that names the blocking function; /async-ok raises none."},
+{id:"x_db",n:"Store samples and snapshots in a database",d:"Use SQLite (built into Python) to store sessions, samples and snapshots, with simple tables and an insert/query layer. Infotact checks database integration and API development.",w:"After a run, you can query the stored samples and reload an earlier snapshot from the database."},
+{n:"Snapshots and differential comparison",d:"Save two profiling snapshots (for example before and after a fix) and compute the difference per stack.",w:"The comparison output clearly shows which functions got slower or faster."},
+{n:"Generate a static flamegraph",d:"Turn a folded file into a viewable flamegraph (HTML or SVG) in docs/.",w:"You can open the flamegraph and point to the CPU-heavy function."}
+]},
+{name:"Week 4",dates:"26 Dec to 4 Jan",title:"Live dashboard, benchmarks and submission",goal:"Deliverable: the complete MVP, benchmarks, documentation, PPT and demo. Final Review needs a valid commit every day.",
+steps:[
+{n:"Backend API and WebSocket streaming",d:"Add FastAPI endpoints (start/stop profiling, get snapshot) and a WebSocket that streams samples and blocker alerts. Handle client disconnects.",w:"A WebSocket client receives live profiling data from the running target app."},
+{id:"x_react",n:"React and D3 dashboard",d:"Build a React page with a D3 flamegraph, CPU and memory charts, thread list, blocker alerts and a search box.",w:"The dashboard shows live data while the target app is under load.",c:"npm create vite@latest frontend -- --template react\ncd frontend\nnpm install\nnpm install d3\nnpm run dev"},
+{id:"x_tachyon",n:"Tachyon and PID-attach integration (separate milestone)",d:"If your feasibility check showed that Python's built-in sampling profiler with PID attach works on your system, wire it in as a second sampler backend behind the same interface. If it does not, document the limitation and keep the fallback sampler.",w:"Either the Tachyon backend profiles the target app by PID, or docs/feasibility.md explains why it is not supported and what you used instead."},
+{n:"Benchmark the profiler overhead",d:"Measure request latency and CPU with and without the profiler, over several runs, and record the numbers in docs/benchmark.md. Report the measured overhead honestly instead of assuming it is zero.",w:"A table of with/without results exists, with your conclusion."},
+{n:"Finish tests, README and documentation",d:"Run all tests, fix bugs, and complete the README (setup, usage, architecture, limitations) and code documentation.",w:"A new person can set up and run the project from the README alone.",c:"python -m pytest -v"},
+{n:"Write the report, PPT and record the demo",d:"Prepare the project report, the final PPT, a short demo and the Final Review social media video.",w:"All deliverables are exported and stored in docs/."},
+{n:"Merge, verify commits and attend the Final Review",d:"Make sure your work is merged into main, check that there is a valid commit on each of the last 20 days, and prepare for the viva.",w:"The commit history shows no gaps, and you can explain every module you built.",c:"git log --since=\"20 days ago\" --date=short --pretty=format:\"%ad\" | Sort-Object -Unique",tag:"Viva prep"}
+],cp:"Checkpoint: the Final Review window is 5 to 10 Jan. Commit something meaningful every single day until then."}
+];
+const TREE=[
+["TachyonPulse/",0],["backend/",1],["main.py",2],["api/",2],["routes.py",3],["websocket.py",3],
+["collector/",2],["process_collector.py",3],["thread_collector.py",3],["stack_collector.py",3],
+["processor/",2],["data_processor.py",3],["aggregator.py",3],["flamegraph.py",3],
+["profiler/",2],["sampler.py",3],["tests/",2],
+["frontend/",1],["src/",2],["components/",3],["pages/",3],["services/",3],["package.json",2],
+["simulator/",1],["target_app.py",2],["docs/",1],
+["requirements.txt",1],["README.md",1],[".gitignore",1]];
+const CHK=["FastAPI target application runs successfully","CPU-intensive workload is detected","Async event-loop blocker is detected","Running process information is collected","Thread information is collected","Stack samples are captured","Raw data is converted into structured records","Folded stack files are generated","Two profiling snapshots can be compared","WebSocket streams live profiling data","React dashboard displays a flamegraph","Performance overhead is benchmarked","Tests and README are complete","Final PPT and project demo are ready"];
+const DEL=["Work Distribution Document submitted (before the Mid Review)","Mid Review attended by the whole team (20 to 27 Dec)","Mid Review social media video submitted","Mid Viva prepared (explain your modules and the architecture)","Source code merged into main","Project documentation (docs/ and README)","Project report","Presentation (PPT)","Final project demonstration","Final Review attended by the whole team (5 to 10 Jan)","Final Review social media video submitted","Final Viva prepared"];
+const D0=new Date(2026,11,5),DAYS=[];
+for(let i=0;i<31;i++){const d=new Date(D0);d.setDate(D0.getDate()+i);DAYS.push(d)}
+const dl=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+const todayStr=new Date().toDateString();
+const COLORS=["var(--f1)","var(--f2)","var(--f3)","var(--f4)"];
+const KEY="tachyonpulse-roadmap-v1";
+let state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){state={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+const $=id=>document.getElementById(id);
+function build(){
+  let h="",f="";
+  WEEKS.forEach((w,wi)=>{
+    f+=`<div class="seg"><i id="fi${wi}"></i><span>${w.name}</span></div>`;
+    h+=`<details class="week" id="w${wi}"><summary><span class="chip" style="background:${COLORS[wi]}"></span><div class="wk"><h3>${w.name}: ${w.title}</h3><small>${w.dates}</small></div><span class="cnt" id="c${wi}"></span></summary><p class="goal">${w.goal}</p><ul class="steps">`;
+    w.steps.forEach((s,si)=>{
+      const id=s.id||`s${wi}_${si}`;
+      h+=`<li class="step" id="li${id}"><input type="checkbox" id="${id}" data-k="${id}"><label for="${id}"><span class="n">${s.n}</span>${s.tag?`<span class="tag">${s.tag}</span>`:""}<span class="d">${s.d}</span><span class="w"><b>Done when:</b> ${s.w}</span>${s.c?`<pre class="cmd" onclick="event.preventDefault()">${s.c}</pre>`:""}</label></li>`;
+    });
+    h+=`</ul>${w.cp?`<div class="cp">${w.cp}</div>`:""}</details>`;
+  });
+  $("flame").innerHTML=f;$("weeks").innerHTML=h;
+  const list=(a,k)=>a.map((t,i)=>`<li id="li${k}${i}"><label><input type="checkbox" id="${k}${i}" data-k="${k}${i}">${t}</label></li>`).join("");
+  $("chk").innerHTML=list(CHK,"c");$("del").innerHTML=list(DEL,"v");
+  $("days").innerHTML=DAYS.map((d,i)=>`<div id="lid${i}" class="${i>=11?"fw":""} ${d.toDateString()===todayStr?"today":""}"><label><input type="checkbox" id="d${i}" data-k="d${i}">${dl(d)}</label></div>`).join("");
+  $("tree").innerHTML=TREE.map((t,i)=>`<li id="lit${i}" class="${t[0].endsWith("/")?"dir":""}" style="margin-left:${t[1]*20}px"><label><input type="checkbox" id="t${i}" data-k="t${i}">${t[0]}</label></li>`).join("");
+  document.querySelectorAll(".step input,.tree input,.grid input").forEach(c=>{
+    c.checked=!!state[c.dataset.k];
+    c.addEventListener("change",()=>{state[c.dataset.k]=c.checked;save();update(true)});
+  });
+}
+function update(keepOpen){
+  let done=0,total=0,next=null;
+  WEEKS.forEach((w,wi)=>{
+    let wd=0;
+    w.steps.forEach((s,si)=>{
+      const id=s.id||`s${wi}_${si}`;total++;
+      const on=!!state[id];
+      $("li"+id).classList.toggle("done",on);
+      if(on){done++;wd++}else if(!next){next={w,s,wi,si}}
+    });
+    $("fi"+wi).style.height=(wd/w.steps.length*100)+"%";
+    $("c"+wi).textContent=wd+" of "+w.steps.length+" done";
+  });
+  let td=0;
+  TREE.forEach((t,i)=>{const on=!!state["t"+i];$("lit"+i).classList.toggle("done",on);if(on)td++});
+  $("fc").textContent=td+" of "+TREE.length+" created";
+  const cnt=(a,k,out)=>{let n=0;a.forEach((t,i)=>{const on=!!state[k+i];const el=$("li"+k+i);if(el)el.classList.toggle("done",on);if(on)n++});return n};
+  $("cc").textContent=cnt(CHK,"c")+" of "+CHK.length+" demonstrated";
+  $("vc").textContent=cnt(DEL,"v")+" of "+DEL.length+" done";
+  let dd=0,fw=0;DAYS.forEach((d,i)=>{if(state["d"+i]){dd++;if(i>=11)fw++}});
+  $("dc").textContent=dd+" days logged; final 20-day window: "+fw+" of 20.";
+  const p=Math.round(done/total*100);
+  $("pct").textContent=p+"% complete";$("cnt").textContent=done+" of "+total+" steps";
+  $("next").innerHTML=next?`<b>Next step (${next.w.name}, step ${next.si+1})</b><p class="t">${next.s.n}</p><p>${next.s.d}</p>`:`<b>All steps complete</b><p class="t">TachyonPulse is ready for the Final Review.</p>`;
+  if(!keepOpen){
+    WEEKS.forEach((w,wi)=>$("w"+wi).open=!!next&&next.wi===wi);
+    if(!next)$("w3").open=true;
+  }
+}
+$("reset").addEventListener("click",()=>{
+  if($("reset").dataset.armed){state={};save();build();update();delete $("reset").dataset.armed;$("reset").textContent="Reset all progress"}
+  else{$("reset").dataset.armed="1";$("reset").textContent="Click again to confirm reset"}
+});
+build();update();
+</script>
+</body>
+</html>
