@@ -1,12 +1,96 @@
-[
-    {
-        "pid": 1234,
-        "thread_id": 45652,
-        "timestamp": 569.9,
-        "function": "get data",
-        "filename": "collector.py",
-        "line_number": 20,
-        "cpu_usage": 20.5,
-        "memory_usage": 1036589
-    }
-]
+{
+    "process_info": {
+        "pid": 10936,
+        "name": "python.exe",
+        "status": "running",
+        "start_time": "2026-12-20 19:00:46",
+        "cmdline": [
+            "C:\\Program Files\\Python315\\python.exe",
+            "-m",
+            "backend.profiler.sampler"
+        ]
+    },
+    "thread_info": {
+        "pid": 10936,
+        "threads": [
+            {
+                "thread_id": 12732,
+                "user_time": 0.140625,
+                "system_time": 0.078125
+            },
+            {
+                "thread_id": 3804,
+                "user_time": 0.015625,
+                "system_time": 0.015625
+            },
+            {
+                "thread_id": 2452,
+                "user_time": 0.015625,
+                "system_time": 0.0
+            },
+            {
+                "thread_id": 11028,
+                "user_time": 0.0,
+                "system_time": 0.015625
+            }
+        ]
+    },
+    "metrics": {
+        "pid": 10936,
+        "cpu_usage": 0.0,
+        "memory_usage": 21692416,
+        "timestamp": 1797773448.1112046
+    },
+    "records": [
+        {
+            "pid": 10936,
+            "thread_id": 12732,
+            "timestamp": 1797773448.1112046,
+            "function": "_run_module_as_main",
+            "filename": "<frozen runpy>",
+            "line_number": 201,
+            "cpu_usage": 0.0,
+            "memory_usage": 21692416
+        },
+        {
+            "pid": 10936,
+            "thread_id": 12732,
+            "timestamp": 1797773448.1112046,
+            "function": "_run_code",
+            "filename": "<frozen runpy>",
+            "line_number": 87,
+            "cpu_usage": 0.0,
+            "memory_usage": 21692416
+        },
+        {
+            "pid": 10936,
+            "thread_id": 12732,
+            "timestamp": 1797773448.1112046,
+            "function": "<module>",
+            "filename": "C:\\Users\\manza\\Desktop\\Infotact\\TachyonPulse\\backend\\profiler\\sampler.py",
+            "line_number": 56,
+            "cpu_usage": 0.0,
+            "memory_usage": 21692416
+        },
+        {
+            "pid": 10936,
+            "thread_id": 12732,
+            "timestamp": 1797773448.1112046,
+            "function": "collect_sample",
+            "filename": "C:\\Users\\manza\\Desktop\\Infotact\\TachyonPulse\\backend\\profiler\\sampler.py",
+            "line_number": 19,
+            "cpu_usage": 0.0,
+            "memory_usage": 21692416
+        },
+        {
+            "pid": 10936,
+            "thread_id": 12732,
+            "timestamp": 1797773448.1112046,
+            "function": "get_stack_info",
+            "filename": "C:\\Users\\manza\\Desktop\\Infotact\\TachyonPulse\\backend\\collector\\stack_collector.py",
+            "line_number": 9,
+            "cpu_usage": 0.0,
+            "memory_usage": 21692416
+        }
+    ]
+}
