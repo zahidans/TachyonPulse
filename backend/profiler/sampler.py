@@ -51,7 +51,18 @@ memory_usage=metrics["memory_usage"]
     }
     save_records(snapshot,"samples.json")
     return snapshot
+def run_sampler(pid,interval=2,total_samples=3):
+    all_samples=[]
+    for i in range(total_samples):
+        sample=collect_sample(pid)
+        if "error" in sample:
+            return sample
+        all_samples.append(sample)
+        if i<total_samples-1:
+            time.sleep(interval)
+    save_records(all_samples,"samples.json")
+    return all_samples
 if __name__=="__main__":
     current_pid=os.getpid()
-    result=collect_sample(current_pid)
+    result=run_sampler(current_pid)
     print(result)
