@@ -36,3 +36,36 @@ The snapshot contains:
 -Thread information
 -CPU and memory metrics
 -Structured stack records
+
+##FUNCTION REFERENCE
+1.Process Collector
+function:get_process_info(pid)
+purpose:collects basic process information
+2.Thread Collector
+function:get_thread_info(pid)
+purpose:collects thread IDs and CPU times
+3.Stack trace Collector
+function:get_stack_info()
+purpose:collects stack trace of threads in the current Python process.
+4.Metrics Collector
+function:get_process_metrics(pid)
+purpose:collects CPU usage and memory information
+5.JSON Handler
+function:save_records(records,filename),load_records(filename)
+purpose:Saves records to a JSON file and  loads them back
+6.Sampler
+function:collect_sample(pid),run_sampler(pid,interval,total_sample)
+purpose:collects profiling data and runs repeated sampling at a fixed interval.
+
+
+
+
+
+
+
+
+
+
+
+
+-
