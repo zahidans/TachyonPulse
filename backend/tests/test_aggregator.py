@@ -33,3 +33,9 @@ def test_aggregate_multiple_snapshots():
     assert result["main"]["count"]==2
     assert result["login"]["count"]==1
     assert result["home"]["count"]==1
+
+def test_aggregator_empty_snapshots():
+    snapshots=[]
+    result=aggregate_records(snapshots)
+
+    assert result=={}
