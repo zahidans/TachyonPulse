@@ -39,3 +39,10 @@ def test_aggregator_empty_snapshots():
     result=aggregate_records(snapshots)
 
     assert result=={}
+
+def test_aggregator_empty_records():
+    snapshots=[
+        {"records":[]}
+    ]
+    result=aggregate_records(snapshots)
+    assert result =={}
